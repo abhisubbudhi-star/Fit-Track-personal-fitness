@@ -6,6 +6,12 @@ NoOfDays = int(input("Enter the number of days you want to track: "))
 
 Fitness_List = []
 
+# Initialize total variables
+Total_steps = 0
+Total_calories = 0
+Total_workout_duration = 0
+Total_sleep_hours = 0
+
 # Collect fitness details
 for i in range(NoOfDays):
 
@@ -15,22 +21,27 @@ for i in range(NoOfDays):
     Daily_activity = input("Enter the daily activity: ")
     Workout_name = input("Enter the workout name: ")
     Workout_duration = float(input("Enter the workout duration: "))
-    Total_steps = int(input("Enter the total steps: "))
+    Steps = int(input("Enter the total steps: "))
     Calories_burned = float(input("Enter the calories burned: "))
     Sleep_hours = float(input("Enter the sleep hours: "))
 
-    # Store daily details in a list
     fitness = [
         Date,
         Daily_activity,
         Workout_name,
         Workout_duration,
-        Total_steps,
+        Steps,
         Calories_burned,
         Sleep_hours
     ]
 
     Fitness_List.append(fitness)
+
+    # Calculate totals
+    Total_steps += Steps
+    Total_calories += Calories_burned
+    Total_workout_duration += Workout_duration
+    Total_sleep_hours += Sleep_hours
 
 
 # Display all fitness records
@@ -47,5 +58,13 @@ for fitness in Fitness_List:
     print("Sleep Hours:", fitness[6])
     print("-----------------------------")
 
+
+# Display weekly summary
+print("\n========== WEEKLY FITNESS SUMMARY ==========")
+
+print("Total Steps:", Total_steps)
+print("Total Calories Burned:", Total_calories)
+print("Total Workout Duration:", Total_workout_duration, "minutes")
+print("Total Sleep Hours:", Total_sleep_hours)
 
 print("\nFitness tracking completed successfully!")
